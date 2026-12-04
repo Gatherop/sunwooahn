@@ -1,61 +1,52 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>안선우 | Sunwoo Ahn</title>
-<meta name="description" content="안선우의 포트폴리오 - AI와 과학 탐구 기록">
+<title>sunwoo ahn</title>
+<meta name="description" content="sunwoo ahn">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0e1116; --fg:#e8eaed; --muted:#9aa0a6; --accent:#7fd6a4; --card:#171b22; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--fg); font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; line-height:1.7; }
-  main { max-width:720px; margin:0 auto; padding:72px 24px 96px; }
-  h1 { font-size:2.4rem; letter-spacing:-0.02em; }
-  .sub { color:var(--muted); margin-top:6px; }
-  section { margin-top:56px; }
-  h2 { font-size:0.85rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent); margin-bottom:16px; }
-  .card { background:var(--card); border-radius:12px; padding:18px 20px; margin-bottom:12px; }
-  .card h3 { font-size:1.05rem; margin-bottom:4px; }
-  .card p { color:var(--muted); font-size:0.95rem; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  footer { margin-top:72px; color:var(--muted); font-size:0.85rem; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #fefefe;
+    color: #1a1a1a;
+    font-family: "Inter", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 16px 14px;
+  }
+  .name { color: #1a1a1a; }
+  #clock { color: #8a8a8a; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
-<main>
   <header>
-    <h1>안선우</h1>
-    <p class="sub">Sunwoo Ahn · 고등학생 · AI와 과학을 탐구합니다</p>
+    <span class="name">sunwoo ahn</span>
+    <span id="clock" aria-label="current time"></span>
   </header>
 
-  <section>
-    <h2>About</h2>
-    <p>안녕하세요, 안선우입니다. AI와 과학 주제를 직접 탐구하고 기록하는 걸 좋아합니다. 이 사이트는 제 탐구와 프로젝트를 모아 두는 공간입니다.</p>
-  </section>
-
-  <section>
-    <h2>Projects</h2>
-    <div class="card">
-      <h3>프로젝트 제목 1</h3>
-      <p>한두 문장으로 무엇을 왜 탐구했는지 적어 주세요.</p>
-    </div>
-    <div class="card">
-      <h3>프로젝트 제목 2</h3>
-      <p>결과나 배운 점을 짧게 적어 주세요.</p>
-    </div>
-    <div class="card">
-      <h3>탐조 기록</h3>
-      <p>관찰한 조류와 환경 변화에 대한 기록을 정리할 예정입니다.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Contact</h2>
-    <p><a href="mailto:your-email@example.com">your-email@example.com</a></p>
-  </section>
-
-  <footer>© 2026 Sunwoo Ahn</footer>
-</main>
+  <script>
+    const el = document.getElementById("clock");
+    const pad = n => String(n).padStart(2, "0");
+    function tick() {
+      const d = new Date();
+      el.textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
 </body>
 </html>
